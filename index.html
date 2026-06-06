@@ -18,74 +18,9 @@
           <button type="button" class="btn btn-primary btn-lg px-4" data-bs-toggle="modal" data-bs-target="#addTaskModal">+ Add Task</button>
         </div>
 
-        <div class="list-group task-list">
-          <div class="list-group-item rounded-4 mb-3 shadow-sm border-0 bg-white task-row">
-            <div class="row align-items-center gx-3">
-              <div class="col-md-5">
-                <div class="text-uppercase text-secondary small mb-1">Task</div>
-                <div class="fw-semibold">Go to gym</div>
-              </div>
-              <div class="col-md-3">
-                <div class="text-uppercase text-secondary small mb-1">Priority</div>
-                <span class="text-danger fw-bold">High</span>
-              </div>
-              <div class="col-md-2 text-center">
-                <span class="badge rounded-pill bg-secondary bg-opacity-10 text-secondary">To Do</span>
-              </div>
-              <div class="col-md-1 text-center">
-                <span class="status-dot"></span>
-              </div>
-              <div class="col-md-1 text-end">
-                <button class="btn btn-outline-secondary btn-sm me-1">✎</button>
-                <button class="btn btn-outline-danger btn-sm">🗑</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="list-group-item rounded-4 mb-3 shadow-sm border-0 bg-white task-row">
-            <div class="row align-items-center gx-3">
-              <div class="col-md-5">
-                <div class="text-uppercase text-secondary small mb-1">Task</div>
-                <div class="fw-semibold">Read a book</div>
-              </div>
-              <div class="col-md-3">
-                <div class="text-uppercase text-secondary small mb-1">Priority</div>
-                <span class="text-success fw-bold">Low</span>
-              </div>
-              <div class="col-md-2 text-center">
-                <span class="badge rounded-pill bg-secondary bg-opacity-10 text-secondary">Done</span>
-              </div>
-              <div class="col-md-1 text-center">
-                <span class="status-dot status-done"></span>
-              </div>
-              <div class="col-md-1 text-end">
-                <button class="btn btn-outline-secondary btn-sm me-1">✎</button>
-                <button class="btn btn-outline-danger btn-sm">🗑</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="list-group-item rounded-4 shadow-sm border-0 bg-white task-row">
-            <div class="row align-items-center gx-3">
-              <div class="col-md-5">
-                <div class="text-uppercase text-secondary small mb-1">Task</div>
-                <div class="fw-semibold">Go to market</div>
-              </div>
-              <div class="col-md-3">
-                <div class="text-uppercase text-secondary small mb-1">Priority</div>
-                <span class="text-warning fw-bold">Medium</span>
-              </div>
-              <div class="col-md-2 text-center">
-                <span class="badge rounded-pill bg-secondary bg-opacity-10 text-secondary">In Progress</span>
-              </div>
-              <div class="col-md-1 text-center">
-                <span class="status-dot status-progress"></span>
-              </div>
-              <div class="col-md-1 text-end">
-                <button class="btn btn-outline-secondary btn-sm me-1">✎</button>
-                <button class="btn btn-outline-danger btn-sm">🗑</button>
-              </div>
-            </div>
+        <div id="taskList" class="list-group task-list">
+          <div class="text-center text-secondary py-5">
+            Đang tải danh sách công việc...
           </div>
         </div>
       </div>
@@ -100,19 +35,20 @@
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body py-4">
-          <form>
+          <form id="taskForm" novalidate>
             <div class="mb-4">
               <label for="taskName" class="form-label">Task</label>
               <input type="text" class="form-control form-control-lg" id="taskName" placeholder="Type your task here..." maxlength="100" />
+              <div id="taskHelp" class="invalid-feedback"></div>
             </div>
             <div>
               <label class="form-label d-block mb-3">Priority</label>
               <div class="btn-group" role="group" aria-label="Priority options">
-                <input type="radio" class="btn-check" name="priority" id="priorityHigh" autocomplete="off" checked />
+                <input type="radio" class="btn-check" name="priority" id="priorityHigh" autocomplete="off" value="High" checked />
                 <label class="btn btn-outline-danger" for="priorityHigh">High</label>
-                <input type="radio" class="btn-check" name="priority" id="priorityMedium" autocomplete="off" />
+                <input type="radio" class="btn-check" name="priority" id="priorityMedium" autocomplete="off" value="Medium" />
                 <label class="btn btn-outline-warning" for="priorityMedium">Medium</label>
-                <input type="radio" class="btn-check" name="priority" id="priorityLow" autocomplete="off" />
+                <input type="radio" class="btn-check" name="priority" id="priorityLow" autocomplete="off" value="Low" />
                 <label class="btn btn-outline-success" for="priorityLow">Low</label>
               </div>
             </div>
@@ -120,12 +56,13 @@
         </div>
         <div class="modal-footer border-0 pt-0">
           <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-          <button type="button" class="btn btn-primary">Add</button>
+          <button type="submit" class="btn btn-primary" form="taskForm">Add</button>
         </div>
       </div>
     </div>
   </div>
 
   <script src="../../asset/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
